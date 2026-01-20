@@ -1,7 +1,11 @@
 const express = require("express");
+const cors = require("cors");
 const { getUser } = require("./db");
 
 const app = express();
+
+// ✅ CORS allow
+app.use(cors());
 app.use(express.json());
 
 app.post("/task", (req, res) => {
@@ -41,10 +45,13 @@ app.post("/withdraw", (req, res) => {
   });
 });
 
+// ✅ test route
 app.get("/", (req, res) => {
   res.send("Backend is running 🚀");
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+// ✅ Render PORT fix
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
 });
